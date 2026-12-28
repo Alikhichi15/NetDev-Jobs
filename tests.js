@@ -1,4 +1,16 @@
 import test from 'node:test'
+import {due} from './check-update.mjs'
+test('scheduled retries catch missed publications and skip fresh ones',()=>{
+  const t=Date.UTC(2026,11,28,7,56)
+  for(const minutes of [0,20,40]){
+    const now=t+minutes*60000
+    assert.equal(due('schedule',t-1,now),true)
+    assert.equal(due('schedule',t,now),false)
+    assert.equal(due('schedule',undefined,now),true)
+    assert.equal(due('push',t,now),true)
+  }
+  assert.equal(due('schedule',t+40*60000,t+3600000),true)
+})
 import assert from 'node:assert/strict'
 import {ageGroup,DAY} from './site/time.js'
 import {parse,merge,category,sponsorship,clean,timestamp} from './jobs.js'

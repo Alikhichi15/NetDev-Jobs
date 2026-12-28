@@ -1,7 +1,8 @@
 name: Refresh NetDev Jobs
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '56 * * * *'
+    - cron: '16,36 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -11,7 +12,22 @@ concurrency:
   group: netdev-pages
   cancel-in-progress: false
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      due: ${{ steps.check.outputs.due }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: check
+        env:
+          SITE: https://alikhichi15.github.io/NetDev-Jobs/jobs.json
+        run: node check-update.mjs >> "$GITHUB_OUTPUT"
   build:
+    needs: check
+    if: needs.check.outputs.due == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

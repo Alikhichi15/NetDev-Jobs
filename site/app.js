@@ -135,7 +135,7 @@ function render(){
   clearTimeout(ageTimer)
   let delay=60000
   for(const j of data.jobs)for(const t of [start(j),start(j)+DAY,start(j)+30*DAY,j.expires])if(t>now)delay=Math.min(delay,t-now+10)
-  ageTimer=setTimeout(()=>{const focus=document.activeElement;render();if(opened&&!active.includes(opened))$('detail').close();restore(focus)},delay)
+  ageTimer=setTimeout(()=>{const focus=document.activeElement;render();if(opened&&!active.some(j=>j.id===opened.id))$('detail').close();restore(focus)},delay)
 }
 function restore(el){
   const id=el.closest('article')?.dataset.id
@@ -190,11 +190,16 @@ document.addEventListener('click',async e=>{
 })
 for(const k of ['query','visa','country','mode','source','sort','status'])$(k).oninput=()=>{page=1;render()}
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!detail.open&&!e.target.matches('input,select')){e.preventDefault();$('query').focus()}})
+let refreshing=false,checkedAt=0
 async function load(){
+  if(refreshing)return
+  refreshing=true
   try{
-    const r=await fetch('./jobs.json',{cache:'no-store'})
+    const r=await fetch('./jobs.json',{cache:'no-cache',signal:AbortSignal.timeout(30000)})
     if(!r.ok)throw Error()
     const incoming=await r.json()
+    checkedAt=Date.now()
+    if(data && incoming.updated<data.updated)return
     incoming.jobs=incoming.jobs.filter(j=>safe(j.url)&&safe(j.apply)&&/^[a-f0-9]{24}$/.test(j.id))
     data=incoming
     for(const [key,label] of Object.entries({country:'All countries',mode:'Work type',source:'All sources'})){
@@ -209,12 +214,18 @@ async function load(){
     $('notice').innerHTML='Could not refresh jobs. <button id="retry">Retry</button>'
     $('retry').onclick=load
     if(!data){$('count').textContent='Jobs unavailable';$('stamp').textContent='Update unavailable'}
-  }
+  }finally{refreshing=false}
 }
 load()
 window.addEventListener('offline',()=>{if(data){$('notice').textContent='Offline · showing cached jobs.';render()}})
 window.addEventListener('online',load)
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()})
-setInterval(()=>{if(!document.hidden&&!detail.open)load()},3600000)
+function resume(){
+  if(document.hidden)return
+  render()
+  if(Date.now()-checkedAt>=30000)load()
+}
+document.addEventListener('visibilitychange',resume)
+window.addEventListener('pageshow',resume)
+setInterval(()=>{if(!document.hidden&&navigator.onLine)load()},5*60000)
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('install').hidden=false;$('install').onclick=()=>{e.prompt();$('install').hidden=true}})
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>toast('Offline mode unavailable'))

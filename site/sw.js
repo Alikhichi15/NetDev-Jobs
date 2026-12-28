@@ -1,5 +1,5 @@
 const prefix='netdev:'+self.registration.scope
-const version=prefix+'v1'
+const version=prefix+'v2'
 const assets=['./','./index.html','./style.css','./app.js','./time.js','./icon.svg','./network.svg','./manifest.webmanifest','./icon-192.png','./icon-512.png']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const cache=await caches.open(version)
