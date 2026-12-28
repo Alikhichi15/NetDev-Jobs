@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2563eb">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>NetDev Jobs · Tech opportunities</title>
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#results">Skip to jobs</a>
+<header><div class="wrap bar">
+<a href="./" class="brand"><img src="icon.svg" alt="" width="36" height="36">NetDev<span>Jobs</span></a>
+<nav id="tabs" aria-label="Job feeds"></nav>
+<div class="actions"><button id="install" hidden>Install</button><button id="saved" aria-label="Saved jobs" title="Saved jobs"></button><button id="theme" aria-label="Toggle dark mode" title="Toggle color theme"></button></div>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div id="stamp">Checking sources…</div>
+<h1 id="heading">System &amp; Network</h1>
+<p id="intro">Explore the latest infrastructure and IT jobs from the past 24 hours.</p>
+<label class="search"><span id="glass"></span><input type="search" id="query" aria-label="Search jobs" placeholder="Search jobs or companies…"><kbd>/</kbd></label>
+</section>
+<div id="stats"></div>
+<div id="notice" role="status"></div>
+<div id="archives" hidden></div>
+<section id="results" tabindex="-1" aria-label="Job results">
+<div class="line"><h2 id="count" aria-live="polite">Loading jobs…</h2>
+<label class="sort"><select id="sort" aria-label="Sort jobs"><option value="featured">Sponsorship first</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="name">Company A–Z</option></select></label></div>
+<div id="filters">
+<label class="toggle"><input type="checkbox" id="visa"><i></i>Sponsorship only</label>
+<button id="expand" aria-expanded="false">Filters ▾</button>
+<label><span data-icon="pin"></span><select id="country" aria-label="Country"></select></label>
+<label><span data-icon="case"></span><select id="mode" aria-label="Work type"></select></label>
+<label><span data-icon="layers"></span><select id="source" aria-label="Source"></select></label>
+<label><select id="status" aria-label="Application status"><option value="">All statuses</option><option value="applied">Applied</option><option value="unapplied">Not applied</option></select></label>
+<button id="reset" hidden>Clear filters</button>
+</div>
+<div id="cards"></div><div id="pages"></div>
+</section>
+<footer>NetDev Jobs · Updated hourly from public job feeds. Check eligibility and availability on the original listing.</footer>
+</main>
+<dialog id="detail" aria-labelledby="jobTitle"></dialog>
+<div id="toast" role="status"></div>
+<noscript>Enable JavaScript to browse job listings.</noscript>
+</body></html>

@@ -1,0 +1,23 @@
+<svg viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="side"><stop stop-color="#609bff"/><stop offset=".54" stop-color="#326cf7"/><stop offset=".55" stop-color="#2647d7"/><stop offset="1" stop-color="#5539cb"/></linearGradient>
+<linearGradient id="lid" x2=".9" y2="1"><stop stop-color="#f9fdff"/><stop offset=".65" stop-color="#b7d7ff"/><stop offset="1" stop-color="#9792fb"/></linearGradient>
+<linearGradient id="violet"><stop stop-color="#b699ff"/><stop offset="1" stop-color="#6145de"/></linearGradient>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#6281ee" opacity=".25"/></pattern>
+<g id="box">
+<path d="M-80 0v20q0 5 7 9l65 33q8 4 16 0l65-33q7-4 7-9V0" fill="url(#side)"/>
+<path d="M-75-5l67-34q8-4 16 0L75-5q10 5 0 10L8 39q-8 4-16 0L-75 5q-10-5 0-10" fill="url(#lid)" stroke="#fff" stroke-width="1.5"/>
+<path d="M-65 20l25 13m8 4 4 2" stroke="#b8faff" stroke-width="4" stroke-linecap="round"/>
+<path d="M17 40v8m6-11v8m6-11v8m6-11v8m6-11v8m6-11v8m6-11v8" stroke="#142fa6" stroke-width="2"/>
+</g>
+<g id="cube"><path d="M0-17l28 15v30L0 43l-28-15V-2" fill="url(#violet)"/><path d="M0 13v30l28-15V-2" fill="#5335ce"/><path d="M0-17l28 15L0 13-28-2Z" fill="#d9ccff" stroke="white"/></g>
+</defs>
+<rect width="480" height="240" fill="url(#dots)"/>
+<g stroke="#799eff" stroke-width="2" fill="none"><path d="M265 142L127 72H70M243 157l-85-43H75m195 36L115 228H58M257 142l150-76h73M254 161l90 46h100m-159-63 71 36h124M250 165l165-82h65"/><path stroke-dasharray="5 5" d="M282 180l84 43h114M235 130L45 34M306 127l174 10"/></g>
+<g fill="#fff" stroke="#668dfa" stroke-width="3"><circle cx="75" cy="114" r="5"/><circle cx="444" cy="207" r="5"/><circle cx="70" cy="72" r="5"/><circle cx="115" cy="228" r="5"/></g>
+<path d="M143 167l116 60 116-60-116-60z" fill="#6975ef" opacity=".18"/>
+<g transform="translate(259 145)"><use href="#box"/><use href="#box" y="-32"/><use href="#box" y="-64"/>
+<g transform="translate(0 -64) scale(1 .55) rotate(-45)"><rect x="-30" y="-30" width="60" height="60" rx="12" fill="#3465f8"/><path d="M-15 14v-28L15 14v-28" fill="none" stroke="white" stroke-width="7"/></g></g>
+<use href="#cube" x="124" y="154"/><use href="#cube" x="396" y="45"/>
+<g transform="translate(358 130)"><rect width="88" height="50" rx="12" fill="#5540ce" transform="skewY(-14)"/><rect y="-5" width="88" height="50" rx="12" fill="url(#violet)" transform="skewY(-14)"/><path d="M30 5l-12 13 12 7m27-26 12 7-12 14M49-6L38 28" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/></g>
+</svg>

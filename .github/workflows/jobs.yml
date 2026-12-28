@@ -1,0 +1,63 @@
+name: Refresh NetDev Jobs
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: netdev-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - name: Restore published history and refresh feeds
+        run: |
+          git ls-remote --heads origin refs/heads/jobs-data > "$RUNNER_TEMP/branch"
+          if test -s "$RUNNER_TEMP/branch"; then
+            git fetch --depth=1 origin refs/heads/jobs-data
+            git show FETCH_HEAD:jobs.json > site/jobs.json
+          fi
+          npm run update
+      - name: Save only the snapshot on jobs-data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          parent=()
+          if test -s "$RUNNER_TEMP/branch"; then
+            parent=(-p "$(git rev-parse FETCH_HEAD)")
+          fi
+          blob=$(git hash-object -w site/jobs.json)
+          tree=$(printf '100644 blob %s\tjobs.json\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m "Refresh public job listings")
+          git push origin "$commit:refs/heads/jobs-data"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+          retention-days: 1
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy site
+        id: deployment
+        uses: actions/deploy-pages@v4
