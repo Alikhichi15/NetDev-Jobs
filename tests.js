@@ -1,4 +1,28 @@
 import test from 'node:test'
+import {runInNewContext} from 'node:vm'
+import {readFileSync} from 'node:fs'
+test('Google backup skips fresh data, requests missing update and detects rejected tokens',()=>{
+  const now=Date.UTC(2026,11,28,8,3)
+  let updated=now, status=204, requests=0
+  const env={ Date:{now:()=>now},
+    PropertiesService:{getScriptProperties:()=>({getProperty:()=> 'test-only'})},
+    UrlFetchApp:{fetch:(url,options)=>{
+      if(url.endsWith('jobs.json'))return {getContentText:()=>JSON.stringify({updated})}
+      assert.equal(url,'https://api.github.com/repos/Alikhichi15/NetDev-Jobs/actions/workflows/jobs.yml/dispatches')
+      assert.deepEqual(JSON.parse(options.payload),{ref:'main',inputs:{backup:true}})
+      requests++
+      return {getResponseCode:()=>status}
+    }}
+  }
+  runInNewContext(readFileSync('backup.gs','utf8'),env)
+  env.checkNetDev()
+  assert.equal(requests,0)
+  updated-=3600000
+  env.checkNetDev()
+  assert.equal(requests,1)
+  status=403
+  assert.throws(()=>env.checkNetDev(),/403/)
+})
 import {due} from './check-update.mjs'
 test('scheduled retries catch missed publications and skip fresh ones',()=>{
   const t=Date.UTC(2026,11,28,7,56)

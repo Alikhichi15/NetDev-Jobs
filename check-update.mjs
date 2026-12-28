@@ -11,7 +11,8 @@ export function due(event, updated, now) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   let updated
-  if (process.env.GITHUB_EVENT_NAME === 'schedule') {
+  const event = process.env.BACKUP === 'true' ? 'schedule' : process.env.GITHUB_EVENT_NAME
+  if (event === 'schedule') {
     try {
       const response = await fetch(process.env.SITE, {
         cache: 'no-store', signal: AbortSignal.timeout(15000)
@@ -22,5 +23,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       console.error('Cannot verify deployed snapshot, refreshing:', error.message)
     }
   }
-  console.log('due=' + due(process.env.GITHUB_EVENT_NAME, updated, Date.now()))
+  console.log('due=' + due(event, updated, Date.now()))
 }

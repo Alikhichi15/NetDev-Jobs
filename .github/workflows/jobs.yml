@@ -1,9 +1,15 @@
 name: Refresh NetDev Jobs
+run-name: ${{ inputs.backup && 'Hourly refresh via Google Apps Script' || format('Refresh NetDev Jobs ({0})', github.event_name) }}
 on:
   schedule:
     - cron: '56 * * * *'
     - cron: '16,36 * * * *'
   workflow_dispatch:
+    inputs:
+      backup:
+        description: Only refresh if this hour is missing
+        type: boolean
+        default: false
   push:
     branches: [main]
 permissions:
@@ -24,6 +30,7 @@ jobs:
       - id: check
         env:
           SITE: https://alikhichi15.github.io/NetDev-Jobs/jobs.json
+          BACKUP: ${{ inputs.backup }}
         run: node check-update.mjs >> "$GITHUB_OUTPUT"
   build:
     needs: check
